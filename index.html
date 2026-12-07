@@ -88,6 +88,9 @@ img{max-width:100%}
 .nav{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + var(--s200));left:max(var(--s200),env(safe-area-inset-left,0px));right:max(var(--s200),env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:var(--s400);padding:var(--s75) var(--s75) var(--s75) var(--s200);background:rgba(255,255,255,0.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--border-primary);border-radius:var(--r16)}
 @media(min-width:768px){.nav{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px)}}
 .brand{text-decoration:none;white-space:nowrap}
+.navr{display:flex;align-items:center;gap:var(--s50)}
+.rl-long{display:none}
+@media(min-width:768px){.nav .btn{min-height:36px}.rl-long{display:inline}.rl-short{display:none}.navr{margin-left:var(--s50)}}
 .links{display:none;gap:var(--s50)}
 @media(min-width:768px){.links{display:flex}.tbtn{display:none}.menu{display:none}}
 .links a{display:inline-flex;align-items:center;min-height:36px;padding:var(--s75) var(--s100);border-radius:var(--r8);text-decoration:none;color:var(--text-secondary);transition:background-color 300ms var(--ease),color 300ms var(--ease)}
@@ -361,7 +364,7 @@ html.js .rv:not(.in){opacity:0;transform:translateY(var(--s400))}
     <a class="title-4" data-nav href="#about">About</a>
     <a class="title-4" data-nav href="#contact">Contact</a>
   </div>
-  <button class="tbtn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+  <div class="navr"><a class="btn primary button-sm" id="resume" href="Karthik-Raj-K-Resume.pdf" target="_blank" rel="noopener" aria-label="Download resume (PDF, opens in a new tab)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="rl-long">Download resume</span><span class="rl-short">Resume</span></a><button class="tbtn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button></div>
 </nav>
 <nav class="menu" id="menu" aria-label="Mobile">
   <a class="heading-5" data-nav style="--i:0" href="#process">Process</a>
@@ -676,6 +679,18 @@ var P=[
     bmc.setAttribute("data-view",b.dataset.v);
     bmc.querySelectorAll("[data-v]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
   })})}
+
+  /* resume: real file save through the downloads capability, plain link (opens the PDF in a new tab) if it is unavailable */
+  var rb=d.getElementById("resume"),dl=null,pdf=null;
+  if(rb){
+    try{if(window.claude&&claude.use)claude.use("downloads").then(function(x){dl=x},function(){})}catch(e){}
+    try{fetch("Karthik-Raj-K-Resume.pdf").then(function(r){return r.ok?r.blob():null}).then(function(b){pdf=b},function(){})}catch(e){}
+    rb.addEventListener("click",function(e){
+      if(!dl||!pdf)return;
+      e.preventDefault();
+      dl.save({filename:"Karthik-Raj-K-Resume.pdf",data:pdf}).catch(function(){});
+    });
+  }
 
   /* copy buttons */
   d.querySelectorAll("[data-c]").forEach(function(b){
